@@ -1,0 +1,13 @@
+name: Mirror Linphone
+on: workflow_dispatch
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: wget -q https://download.linphone.org/releases/macosx/app/Linphone-6.2.5-mac.dmg
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v6.2.5
+          files: Linphone-6.2.5-mac.dmg
